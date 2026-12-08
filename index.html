@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>미다</title>
+<link rel="icon" href="logo.jpg">
+<meta property="og:image" content="logo.jpg">
+<meta name="description" content="미다 - 크레스티드 게코 브리딩 링크 모음">
+<style>
+  :root {
+    --bg: #f4f1ea;
+    --card: #ffffff;
+    --text: #1c1b19;
+    --muted: #6b675f;
+    --border: #1c1b19;
+    --accent: #ff6b4a;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #15151a;
+      --card: #1f1f27;
+      --text: #f3f1ec;
+      --muted: #a3a09a;
+      --border: #f3f1ec;
+      --accent: #ff8a6e;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background: var(--bg);
+    color: var(--text);
+    font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo",
+      "Noto Sans KR", "Malgun Gothic", system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  main {
+    max-width: 480px;
+    margin: 0 auto;
+    padding: 56px 20px 40px;
+    text-align: center;
+  }
+  .avatar {
+    width: 148px;
+    height: 148px;
+    margin: 0 auto 18px;
+    border-radius: 28px;
+    border: 2px solid var(--border);
+    background: var(--accent);
+    color: #fff;
+    display: grid;
+    place-items: center;
+    font-size: 38px;
+    font-weight: 700;
+    overflow: hidden;
+  }
+  .avatar img { width: 100%; height: 100%; object-fit: cover; }
+  h1 { margin: 0 0 6px; font-size: 22px; letter-spacing: -0.01em; }
+  .bio { margin: 0 0 28px; color: var(--muted); font-size: 15px; line-height: 1.5; }
+  .links { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+  .links a {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 16px 18px;
+    background: var(--card);
+    color: var(--text);
+    border: 2px solid var(--border);
+    border-radius: 14px;
+    box-shadow: 4px 4px 0 var(--border);
+    text-decoration: none;
+    font-size: 16px;
+    font-weight: 600;
+    transition: transform .12s ease, box-shadow .12s ease;
+  }
+  .links a:hover, .links a:focus-visible {
+    transform: translate(2px, 2px);
+    box-shadow: 2px 2px 0 var(--border);
+    outline: none;
+  }
+  .links a:active { transform: translate(4px, 4px); box-shadow: none; }
+  .links .emoji { font-size: 20px; width: 26px; flex: none; }
+  .links .title { flex: 1; text-align: left; overflow-wrap: anywhere; }
+  .links .arrow { flex: none; color: var(--muted); }
+  .links small { display: block; margin-top: 2px; font-weight: 400; font-size: 13px; color: var(--muted); }
+  footer { margin-top: 36px; font-size: 13px; color: var(--muted); }
+  button.share {
+    margin-top: 22px;
+    padding: 10px 16px;
+    background: transparent;
+    color: var(--text);
+    border: 2px solid var(--border);
+    border-radius: 999px;
+    font: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  @media (prefers-reduced-motion: reduce) { .links a { transition: none; } }
+</style>
+</head>
+<body>
+<main>
+  <div class="avatar" id="avatar"></div>
+  <h1 id="name"></h1>
+  <p class="bio" id="bio"></p>
+  <ul class="links" id="links"></ul>
+  <button class="share" id="share" type="button">🔗 이 페이지 공유하기</button>
+  <footer id="footer"></footer>
+</main>
+
+<script>
+// ─────────────────────────────────────────────
+// 여기만 고치면 됩니다
+// ─────────────────────────────────────────────
+const PROFILE = {
+  name: "미다",
+  bio: "크레스티드 게코 브리딩",
+  avatar: "logo.jpg",            // 사진 주소 (예: "me.jpg"). 비워두면 이름 첫 글자가 표시됩니다
+  footer: "",            // 맨 아래 문구 (비워두면 표시 안 함)
+  links: [
+    { emoji: "🥚", title: "알부터 미다", note: "크레 브리딩 게임", url: "https://play.google.com/store/apps/details?id=com.midagecko.midahatch" },
+    { emoji: "🦎", title: "파키",   note: "", url: "https://paki.co.kr/@mida" },
+    { emoji: "📷", title: "피들",   note: "", url: "https://www.feedle.me/profile/4fe49f83-8206-494b-8fc9-61d6d2ab6d38" },
+    { emoji: "💬", title: "톡문의", note: "카카오톡 오픈채팅", url: "https://open.kakao.com/o/szzSyfHi" },
+  ],
+};
+// ─────────────────────────────────────────────
+
+const $ = (id) => document.getElementById(id);
+
+document.title = PROFILE.name;
+$("name").textContent = PROFILE.name;
+$("bio").textContent = PROFILE.bio;
+$("footer").textContent = PROFILE.footer;
+
+if (PROFILE.avatar) {
+  const img = new Image();
+  img.src = PROFILE.avatar;
+  img.alt = PROFILE.name;
+  $("avatar").append(img);
+} else {
+  $("avatar").textContent = [...PROFILE.name.trim()][0] || "🙂";
+}
+
+for (const link of PROFILE.links) {
+  const li = document.createElement("li");
+  const a = document.createElement("a");
+  a.href = link.url;
+  if (!link.url.startsWith("mailto:")) { a.target = "_blank"; a.rel = "noopener"; }
+
+  const emoji = document.createElement("span");
+  emoji.className = "emoji";
+  emoji.textContent = link.emoji || "🔗";
+  emoji.setAttribute("aria-hidden", "true");
+
+  const title = document.createElement("span");
+  title.className = "title";
+  title.textContent = link.title;
+  if (link.note) {
+    const note = document.createElement("small");
+    note.textContent = link.note;
+    title.append(note);
+  }
+
+  const arrow = document.createElement("span");
+  arrow.className = "arrow";
+  arrow.textContent = "→";
+  arrow.setAttribute("aria-hidden", "true");
+
+  a.append(emoji, title, arrow);
+  li.append(a);
+  $("links").append(li);
+}
+
+$("share").addEventListener("click", async () => {
+  const btn = $("share");
+  try {
+    if (navigator.share) {
+      await navigator.share({ title: PROFILE.name, url: location.href });
+    } else {
+      await navigator.clipboard.writeText(location.href);
+      btn.textContent = "✅ 주소가 복사됐어요";
+      setTimeout(() => (btn.textContent = "🔗 이 페이지 공유하기"), 2000);
+    }
+  } catch (_) { /* 공유 취소 */ }
+});
+</script>
+</body>
+</html>
